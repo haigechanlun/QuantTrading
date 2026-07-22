@@ -1,0 +1,33 @@
+================================================================================
+  SAMPLE RESULTS — READ THIS FIRST
+================================================================================
+
+These numbers come from `backtest/run.py` with **full-sample Chan.py BSP**
+precompute. That is a known look-ahead / confirmation-lag setting.
+
+They are useful for **relative** overlay ablation (baseline vs MTF+trail),
+NOT as realizable live performance.
+
+For interview / portfolio discussion, prefer:
+  - docs/01_lookahead_bias.md  +  python backtest/chan_realtime.py
+  - docs/03_walkforward.md     +  python backtest/validate.py
+
+Caveats baked into this sample:
+  - max_notional_ratio = 5.0 (compounding leverage-like sizing)
+  - ~6-month window; upper-TF bars were shorter than trade TF in the original dump
+  - use_ai_filter = false (no ML gate)
+
+--------------------------------------------------------------------------------
+  Historical dump (2026-07-08) — FULL-SAMPLE BSP, DO NOT CITE AS ALPHA
+--------------------------------------------------------------------------------
+  基线(BSP+ATR)                     收益率=+2702.7%  交易=97  胜率=76%  盈亏比(均盈/均亏)=1.19  MaxDD=14.2%  Sharpe=7.09
+  优化(+MTF+冷静+追踪)               收益率=+399.3%   交易=40  胜率=82%  盈亏比(均盈/均亏)=1.98  MaxDD=10.1%  Sharpe=5.71
+
+Interpretation worth discussing:
+  - Overlay cut trade count ~60% and MaxDD, at the cost of headline return.
+  - Absolute returns are inflated by look-ahead + compounding; re-run
+    chan_realtime before quoting any number externally.
+
+Regenerate after fixing n_upper_bars=7000:
+  python backtest/run.py
+================================================================================

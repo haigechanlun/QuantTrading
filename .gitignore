@@ -1,0 +1,44 @@
+# Secrets
+config.py
+.env
+.env.*
+
+# private project chan.py
+vendor/chan_py/
+vendor/chan.py/
+vendor/*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+
+# Logs & runtime
+logs/
+*.log
+*.pid
+*.json.bak
+*.json.tmp
+
+# Data cache / large artifacts
+data/cache/
+*.pkl
+*.pkl.bak
+ai_optim/out/models/*.pkl
+ai_optim/out/models/*.joblib
+ai_optim/out/*.csv
+ai_optim/out/**/*.csv
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,11 @@
+# Market data & analysis
+requests
+pandas
+numpy
+ta-lib
+python-binance
+
+# AI / ML (optional research path — legacy dataset / RF train)
+scikit-learn
+imbalanced-learn
+joblib

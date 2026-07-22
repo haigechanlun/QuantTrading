@@ -1,0 +1,59 @@
+{
+  "disclaimer": "FULL-SAMPLE Chan.py BSP — look-ahead contaminated. For relative overlay ablation only. Prefer backtest/chan_realtime.py and validate.py for interview numbers.",
+  "source_script": "backtest/run.py",
+  "generated_at": "2026-07-08",
+  "symbol": "BTCUSDT",
+  "trading_interval": "15m",
+  "upper_interval": "1h",
+  "known_issues_in_this_dump": [
+    "full-sample BSP precompute (look-ahead)",
+    "n_upper_bars was 4500 (shorter than 15m window); regenerate with 7000",
+    "max_notional_ratio=5.0 compounding",
+    "avg_win_loss_ratio previously mislabeled as profit_factor"
+  ],
+  "data_range": {
+    "trading_bars": 26000,
+    "trading_from": "2025-10-09",
+    "trading_to": "2026-07-07",
+    "upper_bars": 4500,
+    "active_trading_from": "2026-01-01",
+    "active_trading_to": "2026-07-07",
+    "approx_months": 6
+  },
+  "config": {
+    "initial_balance_usdt": 10000,
+    "risk_per_trade_pct": 5.0,
+    "stop_loss_atr": 3.0,
+    "take_profit_atr": 5.0,
+    "use_ai_filter": false,
+    "fee_rate": 0.0004,
+    "slippage_pct": 0.0002,
+    "max_notional_ratio": 5.0,
+    "bsp_classes": "second,third"
+  },
+  "results": {
+    "baseline": {
+      "name": "基线(BSP+ATR止盈止损)",
+      "total_return_pct": 2702.7,
+      "n_trades": 97,
+      "win_rate_pct": 76.0,
+      "avg_win_loss_ratio": 1.19,
+      "max_drawdown_pct": 14.2,
+      "sharpe_ratio": 7.09
+    },
+    "optimized": {
+      "name": "优化(+MTF趋势+BSP冷静+盈利追踪)",
+      "total_return_pct": 399.3,
+      "n_trades": 40,
+      "win_rate_pct": 82.0,
+      "avg_win_loss_ratio": 1.98,
+      "max_drawdown_pct": 10.1,
+      "sharpe_ratio": 5.71
+    }
+  },
+  "see_also": [
+    "docs/01_lookahead_bias.md",
+    "docs/02_mtf_ablation.md",
+    "docs/03_walkforward.md"
+  ]
+}
